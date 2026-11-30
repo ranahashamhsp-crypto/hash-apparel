@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HASH APPAREL CO. — Kinetic Streetwear &amp; Performance Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #0E0F0C;
+      --bg-carbon: #161813;
+      --bg-stone: #F3F3EE;
+      --volt-lime: #D2FF00;
+      --volt-lime-dim: #A8CC00;
+      --ink-dark: #11120E;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: #F4F5F0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Syne', sans-serif;
+    }
+
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Smooth Custom Cursor Follower (Desktop) */
+    @media (pointer: fine) {
+      #cursor-pill {
+        pointer-events: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, opacity 0.2s ease;
+      }
+    }
+
+    /* Fullscreen Curtain Navigation Menu */
+    .curtain-menu {
+      clip-path: inset(0 0 100% 0);
+      transition: clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-menu.is-open {
+      clip-path: inset(0 0 0% 0);
+    }
+
+    /* Kinetic Typography Reveal */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .line-reveal {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .is-inview .line-reveal {
+      transform: translateY(0%);
+    }
+
+    /* Organic Blob / Topography Floating Animation */
+    @keyframes blobDrift {
+      0%, 100% {
+        transform: translate(0px, 0px) rotate(0deg) scale(1);
+      }
+      33% {
+        transform: translate(18px, -14px) rotate(4deg) scale(1.04);
+      }
+      66% {
+        transform: translate(-12px, 12px) rotate(-3deg) scale(0.97);
+      }
+    }
+    .animate-blob {
+      animation: blobDrift 14s ease-in-out infinite;
+    }
+
+    /* Signature Stroke Draw Animation */
+    .sig-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-inview .sig-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Dual-Layer Hover Swap Cards (Inspired by Lando's Helmet Hall of Fame) */
+    .archive-card .img-hover {
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .archive-card:hover .img-hover {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .archive-card:hover .img-base {
+      opacity: 0;
+    }
+    .archive-card .lime-slash {
+      transform: translateX(-101%);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .archive-card:hover .lime-slash {
+      transform: translateX(0%);
+    }
+
+    /* Infinite Marquee */
+    @keyframes tickerSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-ticker {
+      display: flex;
+      width: max-content;
+      animation: tickerSlide 22s linear infinite;
+    }
+    .animate-ticker:hover {
+      animation-play-state: paused;
+    }
+
+    /* Horizontal Scroll Runway Track */
+    .horizontal-pin-wrapper {
+      height: 260vh;
+    }
+    @media (max-width: 768px) {
+      .horizontal-pin-wrapper {
+        height: auto;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0E0F0C; }
+    ::-webkit-scrollbar-thumb { background: #2D3028; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D2FF00; }
+  </style>
+</head>
+<body class="selection:bg-[#D2FF00] selection:text-[#0E0F0C]">
+
+  <!-- Custom Interactive Cursor Badge -->
+  <div id="cursor-pill" class="hidden md:flex items-center justify-center w-4 h-4 rounded-full bg-[#D2FF00] text-[#0E0F0C] font-mono-code text-[10px] font-bold uppercase tracking-wider opacity-0">
+    <span id="cursor-label"></span>
+  </div>
+
+  <!-- Minimalist Floating Top Bar -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-5 flex items-center justify-between pointer-events-none">
+    <!-- Brand Mark -->
+    <a href="#" class="pointer-events-auto inline-flex items-center gap-3 bg-[#161813]/85 backdrop-blur-md border border-white/10 px-4 py-2.5 rounded-full group hover:border-[#D2FF00] transition-colors">
+      <span class="w-2.5 h-2.5 rounded-full bg-[#D2FF00] group-hover:scale-125 transition-transform"></span>
+      <span class="font-display text-sm sm:text-base font-extrabold tracking-tight uppercase text-white">
+        HASH APPAREL CO.
+      </span>
+    </a>
+
+    <!-- Right Action Cluster: Bag + Curtain Menu Trigger -->
+    <div class="pointer-events-auto flex items-center gap-2.5">
+      <button id="open-bag-btn" aria-label="Open Store Bag" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#D2FF00] hover:bg-white text-[#0E0F0C] font-display text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer shadow-lg">
+        <span>Store</span>
+        <span id="bag-badge" class="w-5 h-5 rounded-full bg-[#0E0F0C] text-[#D2FF00] font-mono-code text-[11px] flex items-center justify-center">0</span>
+      </button>
+
+      <button id="menu-open-btn" aria-label="Open Navigation Menu" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#161813]/90 backdrop-blur-md border border-white/15 hover:border-[#D2FF00] text-white font-display text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer">
+        <span>Menu</span>
+        <span class="flex flex-col gap-1 w-3.5">
+          <span class="h-[1.5px] w-full bg-[#D2FF00]"></span>
+          <span class="h-[1.5px] w-2.5 bg-white self-end"></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Kinetic Curtain Menu (Inspired by Lando's Navigation Overlay) -->
+  <div id="curtain-menu" class="curtain-menu fixed inset-0 z-50 bg-[#D2FF00] text-[#0E0F0C] flex flex-col justify-between p-6 sm:p-12">
+    <div class="flex items-center justify-between">
+      <span class="font-display text-lg font-extrabold uppercase tracking-tight">HASH APPAREL CO. // 2026</span>
+      <button id="menu-close-btn" class="px-5 py-2.5 rounded-full bg-[#0E0F0C] text-[#D2FF00] font-display text-xs font-bold uppercase tracking-wider cursor-pointer hover:scale-105 transition-transform">
+        Close &times;
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+      <nav class="lg:col-span-7 space-y-2 sm:space-y-3">
+        <a href="#manifesto" onclick="closeMenu()" onmouseover="previewMenuImg(0)" class="menu-link block font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight hover:translate-x-4 transition-transform">
+          01. Manifesto
+        </a>
+        <a href="#horizontal-runway" onclick="closeMenu()" onmouseover="previewMenuImg(1)" class="menu-link block font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight hover:translate-x-4 transition-transform">
+          02. Campaign Track
+        </a>
+        <a href="#capsule-vault" onclick="closeMenu()" onmouseover="previewMenuImg(2)" class="menu-link block font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight hover:translate-x-4 transition-transform">
+          03. Capsule Vault
+        </a>
+        <a href="#shop-drop" onclick="closeMenu()" onmouseover="previewMenuImg(3)" class="menu-link block font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-tight hover:translate-x-4 transition-transform">
+          04. Store Drop
+        </a>
+      </nav>
+
+      <!-- Live Hover Image Preview Card inside Menu -->
+      <div class="hidden lg:block lg:col-span-5">
+        <div class="aspect-[4/4] rounded-3xl overflow-hidden bg-[#0E0F0C] shadow-2xl relative">
+          <img id="menu-preview-img" src="https://images.unsplash.com/photo-1582124448694-88b2445077b7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Hash Apparel Preview" class="w-full h-full object-cover transition-all duration-500" />
+          <div class="absolute bottom-4 left-4 bg-[#0E0F0C]/90 text-[#D2FF00] px-3.5 py-1.5 rounded-full font-mono-code text-xs">
+            HASH STUDIO ARCHIVE
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[#0E0F0C]/20 pt-5 font-mono-code text-xs uppercase font-semibold">
+      <span>Engineered Streetwear &amp; Technical Shells</span>
+      <div class="flex gap-5">
+        <span>Instagram</span>
+        <span>TikTok</span>
+        <span>YouTube</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION: Topographic Contours + Massive Kinetic Headline + Live Drop Pill -->
+  <section class="relative min-h-screen flex flex-col justify-between pt-28 pb-10 px-4 sm:px-8 overflow-hidden">
+    <!-- Organic Topographic Blob SVG Contours (Signature Lando Aesthetic) -->
+    <svg class="absolute -top-20 -right-24 w-[620px] h-[620px] text-[#D2FF00]/15 animate-blob pointer-events-none" viewBox="0 0 600 600" fill="none">
+      <path d="M437.5,112.4C492.3,157.8,536.7,221.2,542.8,289.4C548.9,357.6,516.7,430.6,462.1,478.2C407.5,525.8,330.5,548,255.8,541.4C181.1,534.8,108.7,499.4,69.5,441.2C30.3,383,24.3,302,48.9,229.8C73.5,157.6,128.7,94.2,197.4,65.3C266.1,36.4,348.3,42,437.5,112.4Z" stroke="currentColor" stroke-width="2" />
+      <path d="M412.2,144.8C458.1,182.9,495.2,235.9,500.3,292.9C505.4,349.9,478.5,410.9,432.8,450.7C387.1,490.5,322.6,509.1,260.1,503.6C197.6,498.1,137.1,468.5,104.3,419.8C71.5,371.1,66.4,303.3,87,242.9C107.6,182.5,153.9,129.5,211.4,105.3C268.9,81.1,337.6,85.8,412.2,144.8Z" stroke="currentColor" stroke-width="1.5" />
+      <path d="M386.8,177.2C423.8,208,453.7,250.6,457.8,296.4C461.9,342.2,440.2,391.2,403.5,423.2C366.8,455.2,314.7,470.2,264.4,465.8C214.1,461.4,165.5,437.6,139.1,398.4C112.7,359.2,108.5,304.6,125.1,256C141.7,207.4,179.1,164.8,225.4,145.3C271.7,125.8,326.9,129.6,386.8,177.2Z" stroke="currentColor" stroke-width="1" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto w-full my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center z-10">
+      <!-- Left Kinetic Display Headline -->
+      <div class="lg:col-span-7 space-y-6 reveal-block is-inview">
+        <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#161813] border border-white/10 font-mono-code text-xs text-[#D2FF00]">
+          <span class="w-2 h-2 rounded-full bg-[#D2FF00] animate-ping"></span>
+          HASH APPAREL CO. // DROP 04 LIVE
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-7xl lg:text-[5.5rem] font-extrabold uppercase tracking-tighter leading-[0.94]">
+          <span class="line-mask"><span class="line-reveal">REDEFINING</span></span>
+          <span class="line-mask"><span class="line-reveal text-[#D2FF00]" style="transition-delay: 0.12s;">STREET</span></span>
+          <span class="line-mask"><span class="line-reveal" style="transition-delay: 0.24s;">VELOCITY.</span></span>
+        </h1>
+
+        <p class="text-stone-400 text-base sm:text-lg max-w-xl leading-relaxed">
+          Precision-cut technical outerwear, heavyweight streetwear, and kinetic silhouettes built for motion on and off the track.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#shop-drop" class="px-8 py-4 rounded-full bg-[#D2FF00] hover:bg-white text-[#0E0F0C] font-display text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all hover:scale-105">
+            Explore Drop 04 &rarr;
+          </a>
+          <a href="#horizontal-runway" class="px-8 py-4 rounded-full border border-white/20 hover:border-[#D2FF00] text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider transition-colors">
+            Scroll Campaign
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Floating Telemetry & Hero Look Card -->
+      <div class="lg:col-span-5 relative">
+        <div class="relative rounded-[2rem] overflow-hidden border border-white/15 bg-[#161813] aspect-[4/5] shadow-2xl group" data-cursor="INSPECT">
+          <img
+            src="https://images.unsplash.com/photo-1582124448694-88b2445077b7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Hash Apparel Co. Neon Kinetic Shell"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+
+          <!-- Floating "Next Drop" Telemetry Pill (Inspired by Lando's Next Race Widget) -->
+          <div class="absolute top-5 right-5 bg-[#0E0F0C]/90 backdrop-blur-md border border-[#D2FF00]/40 rounded-2xl p-3.5 text-right">
+            <span class="block font-mono-code text-[10px] uppercase text-stone-400">Next Capsule</span>
+            <span class="font-display text-base font-extrabold text-[#D2FF00] uppercase">TOKYO NIGHTS</span>
+            <span class="block font-mono-code text-[10px] text-white mt-0.5">LIMITED 250 UNITS</span>
+          </div>
+
+          <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
+            <div>
+              <span class="font-mono-code text-xs text-[#D2FF00] uppercase">FLAGSHIP SHELL // 01</span>
+              <h2 class="font-display text-2xl font-extrabold uppercase text-white">VORTEX VOLT JACKET</h2>
+            </div>
+            <button onclick="addToBag('vortex-shell')" class="w-12 h-12 rounded-full bg-[#D2FF00] hover:bg-white text-[#0E0F0C] flex items-center justify-center font-bold text-xl transition-transform hover:scale-110 cursor-pointer" aria-label="Quick Add Vortex Jacket">
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Scroll Cue -->
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between pt-8 border-t border-white/10 font-mono-code text-xs text-stone-400">
+      <span>HASH APPAREL CO. // EST. 2026</span>
+      <span class="text-[#D2FF00] animate-bounce">&darr; SCROLL TO DRIVE</span>
+    </div>
+  </section>
+
+  <!-- STATEMENT SECTION: Bold Editorial Copy + Animated Hand-Drawn Lime Signature SVG -->
+  <section id="manifesto" class="py-20 sm:py-32 px-4 sm:px-8 bg-[#F3F3EE] text-[#11120E] relative overflow-hidden">
+    <div class="max-w-6xl mx-auto reveal-block">
+      <span class="font-mono-code text-xs uppercase tracking-[0.25em] text-stone-500 block mb-6">
+        // MESSAGE FROM HASH STUDIO
+      </span>
+
+      <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase tracking-tight leading-[1.06]">
+        <span class="bg-[#D2FF00] px-2.5 py-0.5 rounded-md">REDEFINING</span> LIMITS, ENGINEERED FOR <span class="bg-[#D2FF00] px-2.5 py-0.5 rounded-md">MOTION</span>, BRINGING TECHNICAL CRAFT TO EVERYDAY STREETWEAR.
+      </h2>
+
+      <div class="mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-8 pt-8 border-t border-black/15">
+        <p class="text-stone-600 max-w-md text-sm sm:text-base leading-relaxed">
+          "It doesn't matter where you start—it's how you progress from there. Every stitch at Hash Apparel Co. is tested for durability, drape, and unmistakable presence."
+        </p>
+
+        <!-- Animated SVG Brush Signature (Draws itself on scroll) -->
+        <div class="shrink-0">
+          <svg class="w-56 h-20 text-[#11120E]" viewBox="0 0 260 90" fill="none">
+            <path class="sig-path" d="M18 62 C 35 20, 48 15, 42 68 C 38 45, 72 35, 82 22 C 78 48, 74 68, 86 64 C 102 58, 114 34, 126 38 C 136 42, 118 65, 134 62 C 150 58, 166 28, 178 44 C 186 55, 172 68, 192 56 C 208 46, 224 22, 244 36" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="sig-path" d="M26 44 L 94 36" stroke="#A8CC00" stroke-width="4" stroke-linecap="round" />
+          </svg>
+          <span class="block font-mono-code text-[11px] uppercase tracking-widest text-stone-500">FOUNDER // HASH APPAREL CO.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCROLL-DRIVEN HORIZONTAL RUNWAY TRACK (Signature Lando Norris Scroll Mechanics) -->
+  <section id="horizontal-runway" class="horizontal-pin-wrapper relative bg-[#0E0F0C]">
+    <div class="md:sticky md:top-0 md:h-screen flex flex-col justify-center overflow-hidden py-16 md:py-0">
+      <div class="max-w-7xl mx-auto w-full px-4 sm:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-mono-code text-xs text-[#D2FF00] uppercase tracking-[0.25em]">// ON &amp; OFF THE STREET</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold uppercase text-white mt-1">
+            CAMPAIGN <span class="text-[#D2FF00]">RUNWAY</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-3 font-mono-code text-xs text-stone-400">
+          <span>TRACK PROGRESS</span>
+          <div class="w-28 h-1.5 bg-white/15 rounded-full overflow-hidden">
+            <div id="runway-progress" class="h-full bg-[#D2FF00] w-0 transition-all duration-100"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Horizontal Sliding Gallery Cards -->
+      <div id="horizontal-track" class="flex flex-col md:flex-row gap-6 px-4 sm:px-8 md:w-max transition-transform duration-75 ease-out">
+        <!-- Slide 1 -->
+        <div class="w-full md:w-[440px] shrink-0 group">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-[#161813] border border-white/10 relative" data-cursor="LOOK 01">
+            <img src="https://images.unsplash.com/photo-1530651788726-1dbf58eeef1f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Tokyo Dusk Neon Campaign" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <span class="font-mono-code text-xs text-[#D2FF00]">TOKYO, 2026</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-white">NIGHT SHIFT SHELLS</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="w-full md:w-[440px] shrink-0 group">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-[#161813] border border-white/10 relative" data-cursor="LOOK 02">
+            <img src="https://images.unsplash.com/photo-1552168212-9ceb61083ba0?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Monochrome Puffer Editorial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <span class="font-mono-code text-xs text-[#D2FF00]">SILVERSTONE LAB, 2026</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-white">AERO-THERMAL RIG</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="w-full md:w-[440px] shrink-0 group">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-[#161813] border border-white/10 relative" data-cursor="LOOK 03">
+            <img src="https://images.unsplash.com/photo-1625204614387-6509254d5b02?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Volt Lime Streetwear Drop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <span class="font-mono-code text-xs text-[#D2FF00]">LONDON STUDIO, 2026</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-white">VOLT ACID SERIES</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="w-full md:w-[440px] shrink-0 group">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-[#161813] border border-white/10 relative" data-cursor="LOOK 04">
+            <img src="https://images.unsplash.com/photo-1544869705-6d44403ee284?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Heavyweight Fleece Editorial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <span class="font-mono-code text-xs text-[#D2FF00]">MONACO PADDOCK, 2026</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-white">480GSM HEAVY FLEECE</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="w-full md:w-[440px] shrink-0 group">
+          <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-[#161813] border border-white/10 relative" data-cursor="LOOK 05">
+            <img src="https://images.unsplash.com/photo-1786052901590-fcef73b18f3c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Stealth Moto Jacket" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0E0F0C] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5">
+              <span class="font-mono-code text-xs text-[#D2FF00]">MILAN RUNWAY, 2026</span>
+              <h3 class="font-display text-2xl font-extrabold uppercase text-white">APEX MOTO ARMOR</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALL OF FAME / CAPSULE VAULT (Dual-Image Hover Swap Cards with Volt Lime Sweep) -->
+  <section id="capsule-vault" class="py-20 sm:py-28 px-4 sm:px-8 bg-[#161813] border-y border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-block">
+        <div>
+          <span class="font-mono-code text-xs text-[#D2FF00] uppercase tracking-[0.25em]">// ARCHIVE EDITIONS</span>
+          <h2 class="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-white mt-1">
+            CAPSULES <span class="text-[#D2FF00]">HALL OF FAME</span>
+          </h2>
+        </div>
+        <p class="text-stone-400 text-sm max-w-md">
+          Hover over each signature edition to preview the alternate studio colorway and technical detail view.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Capsule 1 -->
+        <div class="archive-card rounded-3xl bg-[#0E0F0C] border border-white/10 overflow-hidden cursor-pointer" onclick="addToBag('vortex-shell')" data-cursor="SWAP">
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1582124448694-88b2445077b7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Season 01 Base" class="img-base w-full h-full object-cover transition-opacity duration-500" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1553880607-dbed5f97aba4?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Season 01 Hover" class="img-hover absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="relative p-5 overflow-hidden">
+            <div class="lime-slash absolute inset-0 bg-[#D2FF00] z-0"></div>
+            <div class="relative z-10 flex items-center justify-between group-hover:text-[#0E0F0C]">
+              <div>
+                <h3 class="font-display text-lg font-extrabold uppercase">VORTEX EDITION</h3>
+                <span class="font-mono-code text-xs opacity-75">2026 // DROP 01</span>
+              </div>
+              <span class="font-mono-code text-xs font-bold">+ BAG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capsule 2 -->
+        <div class="archive-card rounded-3xl bg-[#0E0F0C] border border-white/10 overflow-hidden cursor-pointer" onclick="addToBag('obsidian-puffer')" data-cursor="SWAP">
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1552168212-9ceb61083ba0?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Dark Mode Base" class="img-base w-full h-full object-cover transition-opacity duration-500" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1703440341519-217d92a3bfeb?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Dark Mode Hover" class="img-hover absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="relative p-5 overflow-hidden">
+            <div class="lime-slash absolute inset-0 bg-[#D2FF00] z-0"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-lg font-extrabold uppercase">DARK MODE</h3>
+                <span class="font-mono-code text-xs opacity-75">2026 // DROP 02</span>
+              </div>
+              <span class="font-mono-code text-xs font-bold">+ BAG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capsule 3 -->
+        <div class="archive-card rounded-3xl bg-[#0E0F0C] border border-white/10 overflow-hidden cursor-pointer" onclick="addToBag('chroma-hoodie')" data-cursor="SWAP">
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1544869705-6d44403ee284?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Volt Acid Base" class="img-base w-full h-full object-cover transition-opacity duration-500" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1625204614387-6509254d5b02?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Volt Acid Hover" class="img-hover absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="relative p-5 overflow-hidden">
+            <div class="lime-slash absolute inset-0 bg-[#D2FF00] z-0"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-lg font-extrabold uppercase">VOLT ACID</h3>
+                <span class="font-mono-code text-xs opacity-75">2026 // DROP 03</span>
+              </div>
+              <span class="font-mono-code text-xs font-bold">+ BAG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capsule 4 -->
+        <div class="archive-card rounded-3xl bg-[#0E0F0C] border border-white/10 overflow-hidden cursor-pointer" onclick="addToBag('kinetic-runner')" data-cursor="SWAP">
+          <div class="relative aspect-[4/5] overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1719759674376-a001dc166cb6?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Nitro Footwear Base" class="img-base w-full h-full object-cover transition-opacity duration-500" loading="lazy" />
+            <img src="https://images.unsplash.com/photo-1755383306642-444aed276d26?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Nitro Footwear Hover" class="img-hover absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </div>
+          <div class="relative p-5 overflow-hidden">
+            <div class="lime-slash absolute inset-0 bg-[#D2FF00] z-0"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <div>
+                <h3 class="font-display text-lg font-extrabold uppercase">NITRO TRACK</h3>
+                <span class="font-mono-code text-xs opacity-75">2026 // DROP 04</span>
+              </div>
+              <span class="font-mono-code text-xs font-bold">+ BAG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE STORE DROP SECTION -->
+  <section id="shop-drop" class="py-20 sm:py-28 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-block">
+        <div>
+          <span class="font-mono-code text-xs text-[#D2FF00] uppercase tracking-[0.25em]">// HASH OFFICIAL STORE</span>
+          <h2 class="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight text-white mt-1">
+            CURRENT <span class="text-[#D2FF00]">COLLECTION</span>
+          </h2>
+        </div>
+
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap gap-2 font-mono-code text-xs uppercase">
+          <button data-filter="all" class="shop-filter active px-5 py-2.5 rounded-full bg-[#D2FF00] text-[#0E0F0C] font-bold transition-all cursor-pointer">
+            All Pieces
+          </button>
+          <button data-filter="outerwear" class="shop-filter px-5 py-2.5 rounded-full bg-[#161813] text-stone-300 border border-white/10 hover:border-[#D2FF00] transition-all cursor-pointer">
+            Outerwear
+          </button>
+          <button data-filter="streetwear" class="shop-filter px-5 py-2.5 rounded-full bg-[#161813] text-stone-300 border border-white/10 hover:border-[#D2FF00] transition-all cursor-pointer">
+            Hoodies &amp; Tops
+          </button>
+          <button data-filter="footwear" class="shop-filter px-5 py-2.5 rounded-full bg-[#161813] text-stone-300 border border-white/10 hover:border-[#D2FF00] transition-all cursor-pointer">
+            Footwear
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- KINETIC VOLT LIME MARQUEE -->
+  <div class="bg-[#D2FF00] text-[#0E0F0C] py-3.5 overflow-hidden border-y border-black">
+    <div class="animate-ticker font-display text-sm sm:text-base font-extrabold uppercase tracking-widest flex items-center gap-10">
+      <span>HASH APPAREL CO.</span>
+      <span>✦ ALWAYS BRINGING THE ENERGY</span>
+      <span>// WORLDWIDE EXPRESS SHIPPING</span>
+      <span>✦ LIMITED SERIALIZED GARMENTS</span>
+      <span>// DESIGNED FOR MOTION</span>
+      <span>HASH APPAREL CO.</span>
+      <span>✦ ALWAYS BRINGING THE ENERGY</span>
+      <span>// WORLDWIDE EXPRESS SHIPPING</span>
+      <span>✦ LIMITED SERIALIZED GARMENTS</span>
+      <span>// DESIGNED FOR MOTION</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0E0F0C] py-16 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-end justify-between gap-10">
+      <div class="space-y-4">
+        <h2 class="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tighter text-white leading-none">
+          ALWAYS BRINGING<br /><span class="text-[#D2FF00]">THE MOTION.</span>
+        </h2>
+        <p class="font-mono-code text-xs text-stone-400">
+          &copy; 2026 HASH APPAREL CO. ALL RIGHTS RESERVED.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-8 font-mono-code text-xs uppercase text-stone-300">
+        <a href="#manifesto" class="hover:text-[#D2FF00]">Manifesto</a>
+        <a href="#horizontal-runway" class="hover:text-[#D2FF00]">Campaign</a>
+        <a href="#capsule-vault" class="hover:text-[#D2FF00]">Vault</a>
+        <a href="#shop-drop" class="hover:text-[#D2FF00]">Store</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER SHOPPING BAG DRAWER -->
+  <div id="bag-drawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <div id="bag-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+    <div id="bag-panel" class="fixed inset-y-0 right-0 max-w-md w-full bg-[#161813] border-l border-white/15 shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between">
+        <div>
+          <span class="font-mono-code text-[10px] text-[#D2FF00] uppercase">HASH APPAREL CO.</span>
+          <h3 class="font-display text-2xl font-extrabold uppercase text-white">YOUR BAG</h3>
+        </div>
+        <button id="close-bag-btn" aria-label="Close Bag" class="w-10 h-10 rounded-full border border-white/15 hover:border-[#D2FF00] text-white flex items-center justify-center cursor-pointer">
+          &times;
+        </button>
+      </div>
+
+      <div id="bag-list" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="p-6 border-t border-white/10 bg-[#0E0F0C] space-y-4">
+        <div class="flex justify-between font-mono-code text-xs text-stone-400">
+          <span>EXPRESS COURIER</span>
+          <span class="text-[#D2FF00]">COMPLIMENTARY</span>
+        </div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-mono-code text-xs uppercase text-stone-300">Subtotal</span>
+          <span id="bag-subtotal" class="font-display text-3xl font-extrabold text-[#D2FF00]">$0.00</span>
+        </div>
+        <button id="checkout-btn" class="w-full py-4 rounded-full bg-[#D2FF00] hover:bg-white disabled:opacity-35 disabled:cursor-not-allowed text-[#0E0F0C] font-display text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">
+          Checkout Now &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK-VIEW MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4" aria-modal="true" role="dialog">
+    <div id="qv-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-xs"></div>
+    <div class="relative z-10 max-w-2xl w-full bg-[#161813] border border-white/15 rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-2 shadow-2xl">
+      <button id="close-qv-btn" aria-label="Close Product Preview" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#0E0F0C]/85 text-white hover:text-[#D2FF00] flex items-center justify-center cursor-pointer">
+        &times;
+      </button>
+      <div class="aspect-square md:aspect-auto bg-[#0E0F0C]">
+        <img id="qv-img" src="" alt="" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+        <div>
+          <span id="qv-tag" class="font-mono-code text-xs text-[#D2FF00] uppercase"></span>
+          <h3 id="qv-title" class="font-display text-2xl font-extrabold uppercase text-white mt-1"></h3>
+          <p id="qv-price" class="font-display text-xl font-bold text-[#D2FF00] mt-1"></p>
+          <p id="qv-desc" class="text-sm text-stone-300 mt-4 leading-relaxed"></p>
+
+          <div class="mt-5">
+            <span class="block font-mono-code text-[11px] text-stone-400 uppercase mb-2">Select Size</span>
+            <div class="flex gap-2 font-mono-code text-xs">
+              <button type="button" data-sz="S" class="qv-sz-btn px-3.5 py-2 rounded-full border border-white/20 text-stone-300 hover:border-[#D2FF00] cursor-pointer">S</button>
+              <button type="button" data-sz="M" class="qv-sz-btn px-3.5 py-2 rounded-full border border-white/20 text-stone-300 hover:border-[#D2FF00] cursor-pointer">M</button>
+              <button type="button" data-sz="L" class="qv-sz-btn px-3.5 py-2 rounded-full border border-[#D2FF00] bg-[#D2FF00] text-[#0E0F0C] font-bold cursor-pointer">L</button>
+              <button type="button" data-sz="XL" class="qv-sz-btn px-3.5 py-2 rounded-full border border-white/20 text-stone-300 hover:border-[#D2FF00] cursor-pointer">XL</button>
+            </div>
+          </div>
+        </div>
+
+        <button id="qv-add-btn" class="w-full py-4 rounded-full bg-[#D2FF00] hover:bg-white text-[#0E0F0C] font-display text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">
+          Add To Bag
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BANNER -->
+  <div id="toast-pill" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-[#D2FF00] text-[#0E0F0C] px-5 py-3 rounded-full shadow-2xl font-display text-xs font-extrabold uppercase tracking-wider flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-[#0E0F0C]"></span>
+    <span id="toast-text">ADDED TO BAG</span>
+  </div>
+
+  <script>
+    // --- Verified Unsplash Apparel Catalog ---
+    const PRODUCTS = [
+      {
+        id: 'vortex-shell',
+        tag: 'DROP 04 // OUTERWEAR',
+        name: 'Vortex Volt Tech Shell',
+        category: 'outerwear',
+        price: 260,
+        spec: '3-Layer Seam-Sealed • Reflective Piping',
+        description: 'Lightweight weather-resistant shell jacket engineered with articulated sleeves and magnetic storm placket.',
+        image: 'https://images.unsplash.com/photo-1582124448694-88b2445077b7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      },
+      {
+        id: 'obsidian-puffer',
+        tag: 'DROP 04 // OUTERWEAR',
+        name: 'Obsidian Aero Puffer',
+        category: 'outerwear',
+        price: 310,
+        spec: 'High-Loft Thermal Fill • Matte Ripstop',
+        description: 'Cropped boxy puffer built with wind-blocking high collar and concealed zip utility pockets.',
+        image: 'https://images.unsplash.com/photo-1552168212-9ceb61083ba0?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      },
+      {
+        id: 'chroma-hoodie',
+        tag: 'DROP 04 // STREETWEAR',
+        name: 'Hash 480GSM Heavy Hoodie',
+        category: 'streetwear',
+        price: 135,
+        spec: '100% Organic Loopback Cotton • Drop Shoulder',
+        description: 'Ultra-dense heavyweight studio fleece finished with puff-print emblem and double-lined hood.',
+        image: 'https://images.unsplash.com/photo-1544869705-6d44403ee284?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      },
+      {
+        id: 'kinetic-runner',
+        tag: 'DROP 04 // FOOTWEAR',
+        name: 'Volt Pulse Track Runner',
+        category: 'footwear',
+        price: 195,
+        spec: 'Nitrogen Foam Sole • Breathable Mesh',
+        description: 'High-rebound street runner finished in signature volt lime and carbon black.',
+        image: 'https://images.unsplash.com/photo-1719759674376-a001dc166cb6?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      },
+      {
+        id: 'apex-moto',
+        tag: 'DROP 04 // OUTERWEAR',
+        name: 'Apex Leather Track Jacket',
+        category: 'outerwear',
+        price: 340,
+        spec: 'Full-Grain Matte Leather • Gusset Shoulders',
+        description: 'Motorsport-inspired silhouette tailored for unrestricted movement and clean street layering.',
+        image: 'https://images.unsplash.com/photo-1786052901590-fcef73b18f3c?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      },
+      {
+        id: 'night-visor-tee',
+        tag: 'DROP 04 // STREETWEAR',
+        name: 'Acid Frequency Balaclava & Top',
+        category: 'streetwear',
+        price: 110,
+        spec: 'Thermo-Knit Rib • High-Visibility Volt',
+        description: 'Statement knitwear piece designed for late-night trackside sessions and cold-weather layering.',
+        image: 'https://images.unsplash.com/photo-1625204614387-6509254d5b02?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+      }
+    ];
+
+    const MENU_IMAGES = [
+      'https://images.unsplash.com/photo-1582124448694-88b2445077b7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1530651788726-1dbf58eeef1f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1552168212-9ceb61083ba0?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D',
+      'https://images.unsplash.com/photo-1719759674376-a001dc166cb6?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'
+    ];
+
+    let bag = [];
+    let activeQvSize = 'L';
+
+    // --- Fullscreen Curtain Menu Controls ---
+    const curtainMenu = document.getElementById('curtain-menu');
+    document.getElementById('menu-open-btn').addEventListener('click', () => {
+      curtainMenu.classList.add('is-open');
+    });
+    document.getElementById('menu-close-btn').addEventListener('click', closeMenu);
+    function closeMenu() {
+      curtainMenu.classList.remove('is-open');
+    }
+    function previewMenuImg(idx) {
+      document.getElementById('menu-preview-img').src = MENU_IMAGES[idx];
+    }
+
+    // --- Scroll-Driven Horizontal Runway Track (Lando Norris Site Mechanic) ---
+    const pinWrapper = document.getElementById('horizontal-runway');
+    const track = document.getElementById('horizontal-track');
+    const progressBar = document.getElementById('runway-progress');
+
+    function handleHorizontalScroll() {
+      if (window.innerWidth < 768) {
+        track.style.transform = 'translateX(0px)';
+        return;
+      }
+      const rect = pinWrapper.getBoundingClientRect();
+      const scrollableDistance = rect.height - window.innerHeight;
+      if (scrollableDistance <= 0) return;
+
+      const scrolled = Math.min(Math.max(-rect.top, 0), scrollableDistance);
+      const progress = scrolled / scrollableDistance;
+      const maxTranslate = track.scrollWidth - window.innerWidth + 64;
+
+      if (maxTranslate > 0) {
+        track.style.transform = `translateX(-${progress * maxTranslate}px)`;
+      }
+      progressBar.style.width = `${progress * 100}%`;
+    }
+    window.addEventListener('scroll', handleHorizontalScroll, { passive: true });
+    window.addEventListener('resize', handleHorizontalScroll);
+
+    // --- Custom Cursor Follower ---
+    const cursorPill = document.getElementById('cursor-pill');
+    const cursorLabel = document.getElementById('cursor-label');
+    window.addEventListener('mousemove', (e) => {
+      cursorPill.style.left = `${e.clientX}px`;
+      cursorPill.style.top = `${e.clientY}px`;
+      cursorPill.style.opacity = '1';
+
+      const target = e.target.closest('[data-cursor]');
+      if (target) {
+        cursorPill.style.width = '76px';
+        cursorPill.style.height = '32px';
+        cursorLabel.textContent = target.dataset.cursor;
+      } else {
+        cursorPill.style.width = '14px';
+        cursorPill.style.height = '14px';
+        cursorLabel.textContent = '';
+      }
+    });
+
+    // --- Scroll Reveal Observer (Kinetic Text & Signature Draw) ---
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-inview');
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal-block').forEach(el => revealObserver.observe(el));
+
+    // --- Render Store Products ---
+    function renderStore(filter = 'all') {
+      const grid = document.getElementById('product-grid');
+      const list = filter === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = list.map(p => `
+        <article class="bg-[#161813] rounded-3xl border border-white/10 hover:border-[#D2FF00] overflow-hidden flex flex-col justify-between transition-colors group">
+          <div>
+            <div class="relative aspect-[4/4] bg-[#0E0F0C] overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')" data-cursor="VIEW">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+              <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#0E0F0C]/85 text-[#D2FF00] font-mono-code text-[11px]">
+                ${p.tag}
+              </span>
+            </div>
+            <div class="p-6 pb-3">
+              <div class="flex items-start justify-between gap-2">
+                <h3 onclick="openQuickView('${p.id}')" class="font-display text-xl font-extrabold uppercase text-white group-hover:text-[#D2FF00] transition-colors cursor-pointer">
+                  ${p.name}
+                </h3>
+                <span class="font-display text-lg font-extrabold text-[#D2FF00] shrink-0">$${p.price}</span>
+              </div>
+              <p class="font-mono-code text-xs text-stone-400 mt-1.5">${p.spec}</p>
+            </div>
+          </div>
+
+          <div class="p-6 pt-3 flex items-center gap-2.5">
+            <button onclick="addToBag('${p.id}')" class="flex-1 py-3 rounded-full bg-[#D2FF00] hover:bg-white text-[#0E0F0C] font-display text-xs font-extrabold uppercase tracking-wider transition-colors cursor-pointer">
+              + Add To Bag
+            </button>
+            <button onclick="openQuickView('${p.id}')" class="py-3 px-4 rounded-full border border-white/15 hover:border-[#D2FF00] text-white font-mono-code text-xs uppercase transition-colors cursor-pointer">
+              Specs
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.shop-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.shop-filter').forEach(b => {
+          b.classList.remove('bg-[#D2FF00]', 'text-[#0E0F0C]', 'font-bold');
+          b.classList.add('bg-[#161813]', 'text-stone-300', 'border', 'border-white/10');
+        });
+        btn.classList.add('bg-[#D2FF00]', 'text-[#0E0F0C]', 'font-bold');
+        btn.classList.remove('bg-[#161813]', 'text-stone-300', 'border', 'border-white/10');
+        renderStore(btn.dataset.filter);
+      });
+    });
+
+    // --- Toast Helper ---
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-pill');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // --- Bag Logic ---
+    function addToBag(id, size = 'L') {
+      const item = PRODUCTS.find(p => p.id === id);
+      if (!item) return;
+      const key = `${id}-${size}`;
+      const existing = bag.find(i => i.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        bag.push({ ...item, size, key, qty: 1 });
+      }
+      renderBag();
+      showToast(`ADDED: ${item.name} [${size}]`);
+    }
+
+    function updateQty(key, delta) {
+      const idx = bag.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      bag[idx].qty += delta;
+      if (bag[idx].qty <= 0) bag.splice(idx, 1);
+      renderBag();
+    }
+
+    function renderBag() {
+      const badge = document.getElementById('bag-badge');
+      const list = document.getElementById('bag-list');
+      const subtotal = document.getElementById('bag-subtotal');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      const totalItems = bag.reduce((s, i) => s + i.qty, 0);
+      const totalAmt = bag.reduce((s, i) => s + i.price * i.qty, 0);
+
+      badge.textContent = totalItems;
+      subtotal.textContent = `$${totalAmt.toFixed(2)}`;
+      checkoutBtn.disabled = bag.length === 0;
+
+      if (bag.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-20 space-y-2">
+            <p class="font-display text-xl font-bold uppercase text-stone-400">Your Bag Is Empty</p>
+            <p class="font-mono-code text-xs text-stone-500">Select pieces from Hash Apparel Co. Drop 04.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = bag.map(item => `
+        <div class="flex gap-4 p-3.5 rounded-2xl bg-[#0E0F0C] border border-white/10">
+          <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+          <div class="flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="font-display text-sm font-extrabold uppercase text-white">${item.name}</h4>
+                <span class="font-mono-code text-[11px] px-2 py-0.5 rounded-full bg-[#D2FF00] text-[#0E0F0C] font-bold">${item.size}</span>
+              </div>
+              <p class="font-mono-code text-xs text-[#D2FF00] mt-1">$${(item.price * item.qty).toFixed(2)}</p>
+            </div>
+            <div class="flex items-center gap-3 mt-2 font-mono-code text-xs">
+              <button onclick="updateQty('${item.key}', -1)" class="w-7 h-7 rounded-full border border-white/20 hover:border-[#D2FF00] text-white cursor-pointer">-</button>
+              <span>${item.qty}</span>
+              <button onclick="updateQty('${item.key}', 1)" class="w-7 h-7 rounded-full border border-white/20 hover:border-[#D2FF00] text-white cursor-pointer">+</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- Bag Drawer Open/Close ---
+    const bagDrawer = document.getElementById('bag-drawer');
+    const bagBackdrop = document.getElementById('bag-backdrop');
+    const bagPanel = document.getElementById('bag-panel');
+
+    document.getElementById('open-bag-btn').addEventListener('click', () => {
+      bagDrawer.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        bagBackdrop.classList.remove('opacity-0');
+        bagPanel.classList.remove('translate-x-full');
+      });
+    });
+
+    function closeBagDrawer() {
+      bagBackdrop.classList.add('opacity-0');
+      bagPanel.classList.add('translate-x-full');
+      setTimeout(() => bagDrawer.classList.add('hidden'), 300);
+    }
+
+    document.getElementById('close-bag-btn').addEventListener('click', closeBagDrawer);
+    bagBackdrop.addEventListener('click', closeBagDrawer);
+
+    document.getElementById('checkout-btn').addEventListener('click', () => {
+      const count = bag.reduce((s, i) => s + i.qty, 0);
+      bag = [];
+      renderBag();
+      closeBagDrawer();
+      showToast(`HASH APPAREL CO. ORDER CONFIRMED (${count} ITEM${count > 1 ? 'S' : ''})`);
+    });
+
+    // --- Quick View Modal ---
+    const qvModal = document.getElementById('quickview-modal');
+    function openQuickView(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+
+      activeQvSize = 'L';
+      document.getElementById('qv-img').src = p.image;
+      document.getElementById('qv-tag').textContent = p.tag;
+      document.getElementById('qv-title').textContent = p.name;
+      document.getElementById('qv-price').textContent = `$${p.price}.00`;
+      document.getElementById('qv-desc').textContent = p.description;
+
+      document.querySelectorAll('.qv-sz-btn').forEach(btn => {
+        const isDefault = btn.dataset.sz === 'L';
+        btn.className = isDefault
+          ? 'qv-sz-btn px-3.5 py-2 rounded-full border border-[#D2FF00] bg-[#D2FF00] text-[#0E0F0C] font-bold cursor-pointer'
+          : 'qv-sz-btn px-3.5 py-2 rounded-full border border-white/20 text-stone-300 hover:border-[#D2FF00] cursor-pointer';
+        btn.onclick = () => {
+          activeQvSize = btn.dataset.sz;
+          document.querySelectorAll('.qv-sz-btn').forEach(b => {
+            b.className = 'qv-sz-btn px-3.5 py-2 rounded-full border border-white/20 text-stone-300 hover:border-[#D2FF00] cursor-pointer';
+          });
+          btn.className = 'qv-sz-btn px-3.5 py-2 rounded-full border border-[#D2FF00] bg-[#D2FF00] text-[#0E0F0C] font-bold cursor-pointer';
+        };
+      });
+
+      document.getElementById('qv-add-btn').onclick = () => {
+        addToBag(p.id, activeQvSize);
+        qvModal.classList.add('hidden');
+      };
+
+      qvModal.classList.remove('hidden');
+    }
+
+    document.getElementById('close-qv-btn').addEventListener('click', () => qvModal.classList.add('hidden'));
+    document.getElementById('qv-backdrop').addEventListener('click', () => qvModal.classList.add('hidden'));
+
+    // --- Initialize ---
+    renderStore();
+    renderBag();
+  </script>
+</body>
+</html>
